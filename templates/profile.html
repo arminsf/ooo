@@ -1,0 +1,40 @@
+{% extends "base.html" %} 
+{% block content %}
+{% if current_username and username %}
+  {% if is_followed %}
+  <a href="{{ url_for('unfollow_user') }}?username={{ username }}" class="btn">unfollow</a>
+  {% else %}
+  <a href="{{ url_for('follow_user') }}?username={{ username }}" class="btn">follow</a>
+  {% endif %}
+  {% endif %}
+<div class="profilepage">
+  <div class="postlist">
+    {% for post in feed %}
+    <div class="post">
+      <div class="postinfo">
+        <strong><a href="/user/{{ post[2] }}">{{ post[2] }}</a></strong>
+        <span class="light">{{ post[4].strftime("%c") }}</span>
+        
+      </div>
+      {{ post[3] }}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="userlist">
+    <div><strong>following</strong></div>
+    {% for user in following %}
+    <div>
+      <strong><a href="/user/{{ user }}">{{ user }}</a></strong>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="userlist">
+    <div><strong>followers</strong></div>
+    {% for user in followers %}
+    <div>
+      <strong><a href="/user/{{ user }}">{{ user }}</a></strong>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

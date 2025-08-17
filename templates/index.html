@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="postlist">
+    {% for post in feed %}
+    <div class="post">
+        <div class="postinfo">
+          <strong><a href="/user/{{ post[2] }}">{{ post[2] }}</a></strong> <span class="light">{{ post[4].strftime("%c") }}</span>
+        </div>
+        {{ post[3] }}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

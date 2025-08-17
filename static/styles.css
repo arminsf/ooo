@@ -1,0 +1,62 @@
+body {
+  margin: 0px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.appbox {
+  background: white;
+  width: 100vw;
+  height: 100vh;
+  margin: 0px;
+}
+
+.top {
+  background: #eeeeee;
+  width: 100%;
+  padding: 5px;
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+form {
+  align-content: center;
+}
+
+main {
+  background: white;
+  margin: 3% 20%;
+}
+
+.post {
+  border: 1px solid #eeeeee;
+  padding: 0 3px;
+}
+
+.postinfo {
+  background: #eeeeee;
+  padding: 3px 0;
+}
+
+.profilepage {
+  display: flex;
+  gap: 10px;
+}
+
+.postlist {
+  display: flex;
+  flex-direction: column;
+  flex: 6;
+  gap: 10px;
+}
+
+.userlist {
+  flex: 2;
+  border: 1px solid #eeeeee;
+  padding: 6px;
+}
+
+.light {
+  color: #555555;
+  font-style: italic;
+}

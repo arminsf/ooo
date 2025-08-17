@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<head>
+  <title>ooo - {{ page_title }}</title>
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='styles.css') }}"
+  />
+</head>
+<body>
+  <div class="appbox">
+    <div class="top">
+      <h2><a href="/">ooo social network</a></h2>
+      <form method="post" action="/register">
+        <input type="text" name="username" placeholder="username" />
+        <button type="submit">register</button>
+      </form>
+      <form method="post" action="/login">
+        <input type="text" name="username" placeholder="username" />
+        <button type="submit">login</button>
+      </form>
+      <span>
+        {% if current_username %} logged in as:
+        <em
+          ><a href="/user/{{ current_username }}">{{ current_username }}</a></em
+        >
+        <form method="get" action="/logout">
+          <button type="submit">log out</button>
+        </form>
+        <form method="post" action="/new_post">
+          <input type="text" name="content" placeholder="what's up" />
+          <button type="submit">post</button>
+        </form>
+        {% else %} not logged in {% endif %}
+      </span>
+    </div>
+
+    <main>
+      <h1>{{ page_title }}</h1>
+      {% block content %}
+        you shouldn't be seeing this.
+      {% endblock %}
+    </main>
+  </div>
+</body>
